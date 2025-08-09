@@ -1,0 +1,28 @@
+<div *ngIf="isLoading">Loading...</div>
+
+<div class="table-wrap" *ngIf="!isLoading">
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 180px;">Title</th>
+        <th>Description</th>
+        <th style="width: 140px;">Status</th>
+        <th style="width: 180px;">Change Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let issue of issues">
+        <td>{{ issue.title }}</td>
+        <td>{{ issue.description }}</td>
+        <td><span [class]="statusClass(issue.status)">{{ issue.status }}</span></td>
+        <td>
+          <select [(ngModel)]="issue.status" (change)="update(issue)">
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Closed</option>
+          </select>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,18 @@
+<h1>{{ title() }}</h1>
+
+<div *ngIf="error" style="padding:10px; border:1px solid #f00; margin-bottom:10px;">
+  {{ error }}
+</div>
+
+<div *ngIf="loading">Loading issues…</div>
+
+<!-- Create form -->
+<app-issue-form (create)="onCreate($event)"></app-issue-form>
+
+<hr />
+
+<!-- List -->
+<app-issue-list
+  [issues]="issues"
+  (updateIssue)="onUpdate($event)">
+</app-issue-list>

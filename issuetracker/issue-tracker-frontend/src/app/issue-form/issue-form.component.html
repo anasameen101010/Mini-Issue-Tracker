@@ -1,0 +1,46 @@
+<form (ngSubmit)="submit()">
+  <label>Title</label><br />
+  <input
+    [(ngModel)]="issue.title"
+    name="title"
+    required
+    (ngModelChange)="onTextChange()"
+  /><br /><br />
+
+  <label>Description</label><br />
+  <textarea
+    [(ngModel)]="issue.description"
+    name="description"
+    rows="4"
+    (ngModelChange)="onTextChange()"
+  ></textarea><br /><br />
+
+  <!-- AI suggestion hint -->
+  <div style="margin: 8px 0; padding: 8px; border: 1px dashed #999; border-radius: 6px;">
+    <strong>Suggested Status:</strong>
+    <span
+      style="display:inline-block; padding:2px 8px; border-radius:12px; background:#eef;"
+    >
+      {{ suggestedStatus }}
+    </span>
+    <button type="button" (click)="applySuggestion()" style="margin-left:8px;">
+      Apply
+    </button>
+    <small style="display:block; color:#666; margin-top:4px;">
+      (Based on keywords like “urgent”, “bug”, “fixed”, “resolved”…)
+    </small>
+  </div>
+
+  <label>Status</label><br />
+  <select
+    [(ngModel)]="issue.status"
+    name="status"
+    (change)="onStatusChange()"
+  >
+    <option value="Open">Open</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Closed">Closed</option>
+  </select><br /><br />
+
+  <button type="submit">Create</button>
+</form>

@@ -1,0 +1,24 @@
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Status</th>
+      <th>Created</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let issue of issues">
+      <td>{{ issue.title }}</td>
+      <td>{{ issue.description }}</td>
+      <td>
+        <select [(ngModel)]="issue.status" (change)="update(issue)">
+          <option value="Open">Open</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </td>
+      <td>{{ issue.createdAt || '-' }}</td>
+    </tr>
+  </tbody>
+</table>

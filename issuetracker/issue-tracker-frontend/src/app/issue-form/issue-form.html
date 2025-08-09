@@ -1,0 +1,15 @@
+<form class="form" (ngSubmit)="submit()">
+  <div>
+    <label>Title</label>
+    <input [(ngModel)]="issue.title" name="title" required />
+  </div>
+
+  <div>
+    <label>Description</label>
+    <textarea [(ngModel)]="issue.description" name="description" rows="4"></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="submit" [disabled]="isSubmitting">Create Issue</button>
+  </div>
+</form>
